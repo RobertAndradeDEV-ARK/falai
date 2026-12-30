@@ -9,6 +9,12 @@ O projeto tem duas partes:
 
 Não precisa de build, npm, bundler ou backend. É só HTML, CSS e JavaScript clássicos.
 
+## Site publicado
+
+- **Online:** https://falai-iota.vercel.app/ — landing page; app em https://falai-iota.vercel.app/app.html (demo: `?demo=1`)
+- **Código:** https://github.com/RobertAndradeDEV-ARK/falai
+- **GitHub Pages:** https://robertandradedev-ark.github.io/falai/ (configurado; o primeiro deploy depende de uma fila do GitHub Actions)
+
 ---
 
 ## Como rodar
