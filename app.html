@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Falaí — Seu app de inglês para falar</title>
+  <meta name="description" content="Falaí: missões curtas de fala, treinador de conversa e revisão espaçada. Menos XP, mais conversa.">
+  <meta name="theme-color" content="#f5efe3">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/player.css">
+</head>
+<body class="app-body">
+  <!-- Onboarding / diagnóstico -->
+  <section id="onboarding" class="onboarding" aria-label="Configuração do seu plano" hidden></section>
+
+  <!-- Shell do app -->
+  <div id="shell" class="shell" hidden>
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="side-brand" href="index.html" aria-label="Falaí — página inicial">
+        <span class="brand-mark" aria-hidden="true">f<span>!</span></span>
+        <span class="brand-word">Falaí</span>
+      </a>
+
+      <nav class="side-nav" id="sideNav" aria-label="Seções do app"></nav>
+
+      <div class="side-foot">
+        <div class="side-tip" id="sideTip"></div>
+        <div class="side-user" id="sideUser"></div>
+        <a class="side-exit" href="index.html" data-icon-wrap><span data-icon="arrow-left"></span> Voltar ao site</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar" id="topbar">
+        <a class="top-brand" href="index.html" aria-label="Falaí — página inicial">
+          <span class="brand-mark" aria-hidden="true">f<span>!</span></span>
+          <span class="brand-word">Falaí</span>
+        </a>
+        <div class="top-title" id="topTitle"></div>
+        <div class="top-actions" id="topActions"></div>
+      </header>
+
+      <div id="demoBanner" class="demo-banner" hidden></div>
+
+      <main id="main" class="view" tabindex="-1"></main>
+
+      <nav class="bottom-nav" id="bottomNav" aria-label="Navegação rápida"></nav>
+    </div>
+  </div>
+
+  <!-- Player em modo foco (lição, prova de fala, conversa) -->
+  <section id="focus" class="focus" aria-label="Sessão de prática" hidden></section>
+
+  <!-- Modal & toast -->
+  <div id="modalRoot"></div>
+  <div id="toast" class="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/data/u1.js"></script>
+  <script src="assets/js/data/u2.js"></script>
+  <script src="assets/js/data/u3.js"></script>
+  <script src="assets/js/data/u4.js"></script>
+  <script src="assets/js/data/u5.js"></script>
+  <script src="assets/js/data/scenarios-a.js"></script>
+  <script src="assets/js/data/scenarios-b.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/app-core.js"></script>
+  <script src="assets/js/app-onboarding.js"></script>
+  <script src="assets/js/app-lesson.js"></script>
+  <script src="assets/js/app-challenge.js"></script>
+  <script src="assets/js/app-convo.js"></script>
+  <script src="assets/js/app-views.js"></script>
+  <script src="assets/js/app-pages.js"></script>
+  <script src="assets/js/app-pages2.js"></script>
+</body>
+</html>
