@@ -1,8 +1,8 @@
-/* Falaí — App shell, router, dashboard (início) & trilha */
+/* AOBA — App shell, router, dashboard (início) & trilha */
 (function () {
   'use strict';
 
-  const F = window.Falai;
+  const F = window.AOBA;
   const S = F.S;
   const D = F.D;
   const icon = F.icon;
@@ -71,7 +71,7 @@
     const userEl = F.$('#sideUser');
     if (userEl) {
       userEl.innerHTML =
-        '<a href="#ajustes" class="side-user" style="padding:0;background:none" aria-label="Abrir ajustes">' +
+        '<a href="#ajustes" class="side-user" aria-label="Abrir ajustes">' +
           '<span class="avatar">' + initial + '</span>' +
           '<div><strong>' + esc(st.user.name) + '</strong><span>' + esc(st.user.level) + ' · ' + esc(F.goalById(st.user.goal).label) + '</span></div>' +
         '</a>';
@@ -80,8 +80,8 @@
 
     /* top bar */
     const titleEl = F.$('#topTitle');
-    if (titleEl) titleEl.textContent = TITLES[currentView] || 'Falaí';
-    document.title = (TITLES[currentView] || 'Início') + ' · Falaí';
+    if (titleEl) titleEl.textContent = TITLES[currentView] || 'AOBA';
+    document.title = (TITLES[currentView] || 'Início') + ' · AOBA';
 
     const actionsEl = F.$('#topActions');
     if (actionsEl) {
@@ -267,7 +267,7 @@
           '<p class="continue-cando">' + icon('target') + '<span>Agora é manter a voz viva: revise suas cartas e repita as conversas sempre que puder.</span></p>' +
           '<div class="continue-actions">' +
             '<button type="button" class="btn btn-primary btn-lg" data-action="go-review">' + icon('repeat') + ' Revisar cartas</button>' +
-            '<button type="button" class="btn btn-ghost btn-lg" style="--btn-fg:var(--paper);--btn-border:rgba(255,255,255,.3)" data-action="go-talk">' + icon('message') + ' Conversar</button>' +
+            '<button type="button" class="btn btn-ghost btn-lg" data-action="go-talk">' + icon('message') + ' Conversar</button>' +
           '</div>' +
         '</article>';
     }
@@ -428,7 +428,7 @@
               '<p>' + esc(unit.description) + '</p>' +
               '<span class="unit-cando">' + icon('target') + ' Consigo: ' + esc(unit.canDo) + '</span>' +
             '</div>' +
-            '<div class="unit-progress"><div class="unit-ring" style="--p:' + prog.percent + '; background: conic-gradient(var(--unit) calc(' + prog.percent + ' * 1%), rgba(22,25,34,.1) 0)"><span>' + prog.percent + '%</span></div><small>' + prog.done + '/' + prog.total + '</small></div>' +
+            '<div class="unit-progress"><div class="unit-ring" style="--p:' + prog.percent + '"><span>' + prog.percent + '%</span></div><small>' + prog.done + '/' + prog.total + '</small></div>' +
           '</header>' +
           '<div class="unit-nodes">' + nodes + '</div>' +
         '</section>'

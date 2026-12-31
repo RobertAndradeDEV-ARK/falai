@@ -1,8 +1,8 @@
-/* Falaí — Conversation trainer (simulador pedagógico roteirizado) */
+/* AOBA — Conversation trainer (simulador pedagógico roteirizado) */
 (function () {
   'use strict';
 
-  const F = window.Falai;
+  const F = window.AOBA;
   const S = F.S;
   const icon = F.icon;
   const esc = F.esc;

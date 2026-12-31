@@ -1,4 +1,4 @@
-# Falaí — Menos XP, mais conversa.
+# AOBA — Menos XP, mais conversa.
 
 Site estático de um produto fictício (mas funcional) de inglês **focado em fala para brasileiros**: você fala desde o primeiro dia, treina situações reais, recebe **uma correção por vez** e acompanha o progresso em “consigo fazer” — sem vidas, sem energia, sem XP.
 
@@ -8,6 +8,20 @@ O projeto tem duas partes:
 - **App** (`app.html`) — o produto em si: onboarding com diagnóstico, trilha de 5 unidades, lições de fala, provas de fala, treinador de conversa, revisão espaçada, progresso e ajustes.
 
 Não precisa de build, npm, bundler ou backend. É só HTML, CSS e JavaScript clássicos.
+
+## Identidade AOBA
+
+Redesign completo (antes “Falaí”): SaaS premium / EdTech moderno, minimalismo sofisticado, azul como cor principal e microinterações discretas.
+
+- **Nome oficial:** AOBA (wordmark minúsculo `aoba.` com ponto ciano/azul).
+- **Símbolo:** tile azul em gradiente arredondado com um “A” em chevron branco e uma barra de onda/fala ciano — remete a idioma, comunicação e progresso. Funciona sozinho (favicon, ícone do app) e acompanhado do wordmark (landing, sidebar, topbar mobile, onboarding).
+- **Paleta:** azul principal `#2563EB`, azul profundo `#102A56`, navy `#0B1B35`, azul claro `#EAF3FF`, fundo `#F4F8FF`, azul secundário `#60A5FA`, ciano `#38BDF8`; texto `#142B4A`, texto secundário `#69809E`, bordas `#DCE8F7`.
+- **Tipografia:** Plus Jakarta Sans (títulos, 500–800) + Inter (texto, 400–700), com fallbacks do sistema.
+- **Ícones:** biblioteca SVG própria no estilo Lucide em `assets/js/icons.js` (`AOBAIcons` / `window.icon`), sem emojis como ícones de navegação.
+- **Movimento:** transições suaves de página, entrada em cascata dos cards, hovers/cliques nos botões, animação de progresso e sidebar; tudo respeita `prefers-reduced-motion`.
+- **Responsivo:** desktop, notebook, tablet e celulares (testado de 320px a 1440px), com sidebar fixa no desktop e barra inferior no celular/tablet.
+
+Os dados de progresso salvos na versão anterior (`falai.state.v1`) são **migrados automaticamente** para a nova chave `aoba.state.v1` na primeira abertura.
 
 ## Site publicado
 
@@ -53,6 +67,10 @@ Exemplos: `app.html?demo=1#conversar`, `app.html?demo=1#revisao`, `app.html#tril
 ---
 
 ## O que o app faz
+
+### Início (painel)
+
+Saudação personalizada com o nome, mensagem motivacional curta e foco do objetivo; card principal de **próxima missão** com CTA de continuar; plano do dia (missão, revisão e conversa); quatro indicadores reais (sequência, minutos nos últimos 7 dias, cartas revisadas e conversas concluídas); “Consigo fazer” por unidade e “Últimos passos”. Todos os números vêm do progresso salvo — nada é inventado.
 
 ### Onboarding + diagnóstico (5 passos)
 
@@ -109,13 +127,14 @@ Ponto de partida, etapas concluídas, sequência de dias, minutos praticados, re
 
 ### Ajustes
 
-Muda nome, objetivo, tempo por dia e nível declarado (recalcula o ponto de partida); preferências de traduções nas conversas, áudio automático e velocidade da voz; **exportar/importar backup** em JSON; carregar dados de demonstração; e recomeçar do zero (com confirmação).
+Muda nome, objetivo, tempo por dia e nível declarado (recalcula o ponto de partida); preferências de traduções nas conversas, áudio automático e velocidade da voz; **exportar/importar backup** em JSON (`aoba-backup-AAAA-MM-DD.json`); carregar dados de demonstração; e recomeçar do zero (com confirmação).
 
 ---
 
 ## Dados, privacidade e limites
 
-- **Tudo fica no seu navegador**, na chave `falai.state.v1` do `localStorage`. Não há backend, conta, login, analytics nem envio de dados.
+- **Tudo fica no seu navegador**, na chave `aoba.state.v1` do `localStorage`. Não há backend, conta, login, analytics nem envio de dados.
+- **Migração:** quem já usava a versão anterior tem o progresso de `falai.state.v1` copiado automaticamente para `aoba.state.v1`.
 - **Áudio não é gravado nem armazenado.** O reconhecimento de voz (quando disponível) é feito pelo próprio navegador; nada é enviado por este app.
 - **O modo demo é seguro:** `?demo=1` só carrega a demonstração se não existir um plano salvo ou se o plano existente já for demo. Ele nunca sobrescreve um progresso real; nesse caso, avisa e ignora.
 - **Limpar os dados do navegador apaga o progresso.** Para guardar, use “Exportar backup” em Ajustes e depois “Importar backup”.
@@ -132,21 +151,21 @@ Muda nome, objetivo, tempo por dia e nível declarado (recalcula o ponto de part
 index.html                  Landing page
 app.html                    Shell do app (sidebar, topbar, main, overlay de foco, onboarding)
 assets/
-  favicon.svg
+  favicon.svg               Símbolo AOBA (tile azul + A em chevron + onda ciano)
   css/
-    base.css                Tokens, reset, botões, chips, ícones
+    base.css                Tokens, reset, botões, chips, ícones, animações e reduced-motion
     landing.css             Estilos da landing
-    app.css                 Shell, onboarding, início, trilha
+    app.css                 Shell, sidebar, topbar, onboarding, início, trilha
     pages.css               Conversar, revisão, progresso, ajustes, modal, toast, responsivo
     player.css              Overlay de foco: lição, prova de fala, conversa, conclusão
   js/
-    icons.js                Biblioteca de ícones SVG + hydrate de [data-icon]
-    landing.js              Interações da landing (menu, reveal, demo de diagnóstico)
+    icons.js                Símbolo/wordmark AOBA, biblioteca de ícones SVG e hydrate de [data-icon]
+    landing.js              Interações da landing (menu, reveal, demo de diagnóstico, planos)
     data.js                 Objetivos, níveis, diagnóstico, dicas, conquistas
     data/u1.js … u5.js      Unidades: lições, exercícios, provas de fala e vocabulário
     data/scenarios-a.js, scenarios-b.js   Seis cenários de conversa
     store.js                Estado em localStorage, progresso, SRS, conquistas, demo, import/export
-    app-core.js             window.Falai: DOM, toast, modal, TTS, reconhecimento, formatação
+    app-core.js             window.AOBA: DOM, toast, modal, TTS, reconhecimento, formatação
     app-onboarding.js       Fluxo de onboarding + diagnóstico
     app-lesson.js           Player de lição e helpers do modo foco
     app-challenge.js        Player da prova de fala
@@ -164,17 +183,18 @@ Ordem dos scripts em `app.html` (importa — são scripts clássicos, sem módul
 
 ## Testes feitos
 
-Fluxos verificados de ponta a ponta em Chrome headless (via Playwright), em **desktop (1440×960)** e **mobile (390×844)**, tanto por servidor local quanto por `file://`, sem erros de console:
+Fluxos verificados de ponta a ponta em Chrome headless (via Playwright), em **desktop (1440×960 / 1280×860)**, **tablet (768×1024)** e **celular (390×844, 375×812, 320×568)**, tanto por servidor local quanto por `file://`, sem erros de console:
 
-- Onboarding completo (incluindo pular diagnóstico, aviso de substituição de plano existente e nível resultante)
-- Demo: carga via `?demo=1`, banner, lição aberta, bloqueio de nós, `?demo=1` sobre estado real (não sobrescreve)
-- Lição: ouvir, escolher, montar frase, falar (fallback sem microfone) e tela de conclusão
-- Prova de fala: intro, rota digitada, revisão com critérios, conclusão e desbloqueio da próxima unidade
-- Conversa: cenário do café completo, feedback por turno, resultado e registro de estatísticas
-- Revisão: sessão inteira até o resumo, “tudo em dia”, saída com confirmação
-- Progresso e Ajustes: salvar perfil, toggles, exportar backup, importar backup (válido e inválido), carregar demo e recomeçar do zero
-- Navegação por hash, reload com hash, links da landing com `?demo=1#conversar`, `file://` no app e na landing
-- Responsividade: sem rolagem horizontal em nenhuma tela do app a 390px
+- **Landing:** marca e fontes carregadas, menu mobile, abas “como funciona”, alternância mensal/anual, FAQ, âncoras, demo de pronúncia do herói, reveal ao rolar, links para o app, sem rolagem horizontal em 320–1440px.
+- **Onboarding:** fluxo completo (5 passos + diagnóstico) e caminho de pular diagnóstico; layout em 320px, 390px e 768px.
+- **Demo:** carga via `?demo=1`, banner, lição aberta, `?demo=1` sobre estado real (não sobrescreve).
+- **Lição:** ouvir, escolher, montar frase, falar (fallback sem microfone) e tela de conclusão.
+- **Prova de fala:** intro, rota digitada, revisão com critérios, conclusão e desbloqueio da próxima unidade.
+- **Conversa:** cenário completo, feedback por turno, resultado e registro de estatísticas.
+- **Revisão:** sessão inteira até o resumo, “tudo em dia”, saída com confirmação.
+- **Progresso e Ajustes:** salvar perfil, toggles, exportar backup (`aoba-backup-*.json`), importar backup (válido e inválido), carregar demo e recomeçar do zero.
+- **Migração:** estado salvo em `falai.state.v1` é levado para `aoba.state.v1` sem perder o nome/progresso.
+- **Responsividade:** sem rolagem horizontal em nenhuma tela do app nem nos players em 320, 375, 390, 430, 768, 1024, 1280 e 1440px; navegação inferior no celular/tablet.
 
 ---
 
@@ -186,3 +206,4 @@ Fluxos verificados de ponta a ponta em Chrome headless (via Playwright), em **de
 - Áudio gravado (com consentimento) para comparar sua pronúncia com o modelo
 - Sincronização opcional entre dispositivos e conta de usuário (exigiria backend)
 - PWA instalável com cache offline
+- Trocar as URLs/repositório `falai` por um domínio/repositório com o nome AOBA, se desejado

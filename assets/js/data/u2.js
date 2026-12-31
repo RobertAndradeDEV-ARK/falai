@@ -1,7 +1,7 @@
 /* Unidade 2 — Dia a dia (A2) */
 (function () {
   'use strict';
-  window.FALAI_DATA.units.push({
+  window.AOBA_DATA.units.push({
     id: 'u2',
     order: 2,
     level: 'A2',

@@ -1,8 +1,8 @@
-/* Falaí — Conversation scenarios (part 2: reunião, entrevista, rua) */
+/* AOBA — Conversation scenarios (part 2: reunião, entrevista, rua) */
 (function () {
   'use strict';
 
-  window.FALAI_DATA.scenarios.push(
+  window.AOBA_DATA.scenarios.push(
     {
       id: 'meeting',
       emoji: '💼',

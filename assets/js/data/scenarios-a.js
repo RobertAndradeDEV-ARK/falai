@@ -1,8 +1,8 @@
-/* Falaí — Conversation scenarios (part 1: café, hotel, papo) */
+/* AOBA — Conversation scenarios (part 1: café, hotel, papo) */
 (function () {
   'use strict';
 
-  window.FALAI_DATA.scenarios.push(
+  window.AOBA_DATA.scenarios.push(
     {
       id: 'cafe',
       emoji: '☕',

@@ -1,8 +1,8 @@
-/* Falaí — Lesson player (focus mode): listen, choice, build, speak */
+/* AOBA — Lesson player (focus mode): listen, choice, build, speak */
 (function () {
   'use strict';
 
-  const F = window.Falai;
+  const F = window.AOBA;
   const S = F.S;
   const icon = F.icon;
   const esc = F.esc;

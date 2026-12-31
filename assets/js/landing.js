@@ -1,4 +1,4 @@
-/* Falaí — Landing page interactions */
+/* AOBA — Landing page interactions */
 (function () {
   'use strict';
 
@@ -7,7 +7,7 @@
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 
   /* ---------- Icons & year ---------- */
-  window.FalaiIcons.hydrate();
+  window.AOBAIcons.hydrate();
   const yearEl = $('#year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
@@ -54,7 +54,7 @@
 
   /* ---------- Returning learner ---------- */
   try {
-    const raw = localStorage.getItem('falai.state.v1');
+    const raw = localStorage.getItem('aoba.state.v1') || localStorage.getItem('falai.state.v1');
     if (raw) {
       const state = JSON.parse(raw);
       if (state && state.user && state.user.name) {
@@ -220,7 +220,7 @@
   function setHeroScore(percent) {
     const ring = $('.score-ring', heroScore);
     if (ring) {
-      ring.style.background = 'conic-gradient(var(--teal) 0 ' + percent + '%, #d6eae3 ' + percent + '% 100%)';
+      ring.style.background = 'conic-gradient(var(--brand) 0 ' + percent + '%, #DCE8F7 ' + percent + '% 100%)';
       ring.innerHTML = '<strong>' + percent + '</strong><small>%</small>';
     }
     const title = $('.score-row > div strong', heroScore);

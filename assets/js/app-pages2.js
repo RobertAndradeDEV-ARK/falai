@@ -1,8 +1,8 @@
-/* Falaí — Progresso & Ajustes */
+/* AOBA — Progresso & Ajustes */
 (function () {
   'use strict';
 
-  const F = window.Falai;
+  const F = window.AOBA;
   const S = F.S;
   const D = F.D;
   const icon = F.icon;
@@ -235,7 +235,7 @@
           '</div>' +
         '</section>' +
         '<section class="panel settings-card">' +
-          '<div class="panel-head"><h2 class="section-title sm">Seus dados</h2><p>Ficam no localStorage deste navegador, na chave <code>falai.state.v1</code>. Limpar os dados do navegador apaga o progresso — por isso o backup ajuda.</p></div>' +
+          '<div class="panel-head"><h2 class="section-title sm">Seus dados</h2><p>Ficam no localStorage deste navegador, na chave <code>aoba.state.v1</code>. Limpar os dados do navegador apaga o progresso — por isso o backup ajuda.</p></div>' +
           '<div class="data-actions">' +
             '<button type="button" class="btn btn-soft" data-action="export">' + icon('download') + ' Exportar backup</button>' +
             '<button type="button" class="btn btn-soft" data-action="import">' + icon('upload') + ' Importar backup</button>' +
@@ -246,7 +246,7 @@
           '<p class="settings-note">' + icon('info') + ' Nada é enviado para servidores nossos: não há backend, analytics nem cadastro. A fala não é gravada nem armazenada; quando o reconhecimento de voz está disponível, ele é feito pelo seu navegador (e pode usar internet para isso).</p>' +
         '</section>' +
         '<section class="panel settings-card about-card">' +
-          '<div class="panel-head"><h2 class="section-title sm">Sobre o Falaí</h2><p>Menos XP, mais conversa.</p></div>' +
+          '<div class="panel-head"><h2 class="section-title sm">Sobre o AOBA</h2><p>Menos XP, mais conversa.</p></div>' +
           '<ul class="about-list">' +
             '<li>' + icon('mic') + '<div><strong>Feito para falar desde o primeiro dia</strong><span>Cada missão termina com a sua voz. Sem vidas, sem energia, sem punição por errar.</span></div></li>' +
             '<li>' + icon('message') + '<div><strong>Treinador honesto</strong><span>As conversas são um simulador pedagógico com roteiro fixo, não uma IA generativa. Avaliamos a naturalidade das suas escolhas e damos uma correção por vez.</span></div></li>' +
@@ -295,7 +295,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'falai-backup-' + S.todayStr() + '.json';
+        a.download = 'aoba-backup-' + S.todayStr() + '.json';
         document.body.appendChild(a);
         a.click();
         a.remove();

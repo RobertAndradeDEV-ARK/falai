@@ -1,9 +1,10 @@
-/* Falaí — Local state, progress, SRS & demo seed (localStorage only) */
+/* AOBA — Local state, progress, SRS & demo seed (localStorage only) */
 (function () {
   'use strict';
 
-  const KEY = 'falai.state.v1';
-  const DATA = window.FALAI_DATA;
+  const KEY = 'aoba.state.v1';
+  const LEGACY_KEY = 'falai.state.v1';
+  const DATA = window.AOBA_DATA;
   const BOX_DAYS = [0, 1, 3, 7, 14, 30];
   const SELF_LEVELS = ['zero', 'basic', 'intermediate', 'advanced'];
   const LEVELS = ['A1', 'A2', 'B1'];
@@ -116,7 +117,15 @@
   function load() {
     if (state) return state;
     try {
-      const raw = localStorage.getItem(KEY);
+      let raw = localStorage.getItem(KEY);
+      if (!raw) {
+        /* plano salvo na versão anterior (Falaí) — migra sem perder progresso */
+        const legacy = localStorage.getItem(LEGACY_KEY);
+        if (legacy) {
+          raw = legacy;
+          try { localStorage.setItem(KEY, legacy); } catch (err) { /* quota — mantém leitura */ }
+        }
+      }
       if (!raw) return null;
       const parsed = JSON.parse(raw);
       if (!parsed || !parsed.user || typeof parsed.user !== 'object') return null;
@@ -164,6 +173,7 @@
   function reset() {
     state = null;
     try { localStorage.removeItem(KEY); } catch (err) { /* noop */ }
+    try { localStorage.removeItem(LEGACY_KEY); } catch (err) { /* noop */ }
   }
 
   function exportState() {
@@ -173,7 +183,7 @@
   function importState(raw) {
     const parsed = JSON.parse(raw);
     if (!parsed || !parsed.user || typeof parsed.user.name !== 'string') {
-      throw new Error('Arquivo inválido: não parece um backup do Falaí.');
+      throw new Error('Arquivo inválido: não parece um backup do AOBA.');
     }
     state = normalize(parsed);
     save();
@@ -605,7 +615,7 @@
     return state;
   }
 
-  window.FalaiStore = {
+  window.AOBAStore = {
     KEY: KEY,
     load: load,
     save: save,

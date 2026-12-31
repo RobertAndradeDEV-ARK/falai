@@ -1,4 +1,4 @@
-/* Falaí — inline SVG icon set (Lucide-inspired, MIT) */
+/* AOBA — brand mark + inline SVG icon set (Lucide-inspired, MIT) */
 (function () {
   const paths = {
     mic: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
@@ -42,6 +42,7 @@
     calendar: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>',
     'chevron-right': '<path d="m9 18 6-6-6-6"/>',
     'chevron-down': '<path d="m6 9 6 6 6-6"/>',
+    'chevron-left': '<path d="m15 18-6-6 6-6"/>',
     briefcase: '<rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
     plane: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
     heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
@@ -55,8 +56,32 @@
     edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
     'trending-up': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
     eye: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
-    'eye-off': '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/>'
+    'eye-off': '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/>',
+    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+    search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    layers: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+    route: '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+    waves: '<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>'
   };
+
+  let markUid = 0;
+
+  /* Símbolo AOBA: tile em gradiente azul + "A" com barra em onda de voz */
+  function brandMark(cls) {
+    markUid += 1;
+    const id = 'aoba-g' + markUid;
+    return (
+      '<svg class="brand-mark ' + (cls || '') + '" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+        '<defs><linearGradient id="' + id + '" x1="6" y1="4" x2="42" y2="46" gradientUnits="userSpaceOnUse">' +
+          '<stop stop-color="#4F93FF"/><stop offset=".52" stop-color="#2563EB"/><stop offset="1" stop-color="#0B1B35"/>' +
+        '</linearGradient></defs>' +
+        '<rect x="2" y="2" width="44" height="44" rx="14" fill="url(#' + id + ')"/>' +
+        '<rect x="2.75" y="2.75" width="42.5" height="42.5" rx="13.25" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/>' +
+        '<path d="M15 29.5 24 13l9 16.5" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M19.4 26c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0" fill="none" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round"/>' +
+      '</svg>'
+    );
+  }
 
   function icon(name, cls, label) {
     const body = paths[name];
@@ -66,6 +91,10 @@
   }
 
   function hydrateIcons(root) {
+    (root || document).querySelectorAll('[data-aoba-mark]').forEach(function (el) {
+      el.innerHTML = brandMark(el.getAttribute('data-aoba-mark') || '');
+      el.removeAttribute('data-aoba-mark');
+    });
     (root || document).querySelectorAll('[data-icon]').forEach(function (el) {
       const name = el.getAttribute('data-icon');
       const cls = el.getAttribute('data-icon-class') || '';
@@ -74,6 +103,12 @@
     });
   }
 
-  window.FalaiIcons = { icon: icon, hydrate: hydrateIcons };
+  window.AOBAIcons = { icon: icon, hydrate: hydrateIcons, brandMark: brandMark };
   window.icon = icon;
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { hydrateIcons(document); });
+  } else {
+    hydrateIcons(document);
+  }
 })();

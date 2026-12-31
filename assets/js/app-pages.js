@@ -1,8 +1,8 @@
-/* Falaí — Conversar (lista) & Revisão espaçada */
+/* AOBA — Conversar (lista) & Revisão espaçada */
 (function () {
   'use strict';
 
-  const F = window.Falai;
+  const F = window.AOBA;
   const S = F.S;
   const D = F.D;
   const icon = F.icon;
@@ -200,7 +200,7 @@
                 '<div class="deck-row">' +
                   '<div class="deck-main"><strong>' + esc(c.en) + '</strong><span>' + esc(c.pt) + '</span></div>' +
                   '<div class="deck-side">' +
-                    '<span class="deck-src">' + esc(c.source || 'Falaí') + ' · ' + S.vocabBoxLabel(c.box) + '</span>' +
+                    '<span class="deck-src">' + esc(c.source || 'AOBA') + ' · ' + S.vocabBoxLabel(c.box) + '</span>' +
                     '<span class="due-chip ' + dl.cls + '">' + dl.text + '</span>' +
                     '<button type="button" class="deck-audio" data-speak="' + esc(c.en) + '" aria-label="Ouvir ' + esc(c.en) + '">' + icon('volume') + '</button>' +
                   '</div>' +
@@ -274,7 +274,7 @@
         '</div>' +
         '<div class="flashcard' + (R.revealed ? ' is-revealed' : '') + '">' +
           '<div class="flash-top">' +
-            '<span class="chip lilac">' + icon('book') + ' ' + esc(card.source || 'Falaí') + '</span>' +
+            '<span class="chip lilac">' + icon('book') + ' ' + esc(card.source || 'AOBA') + '</span>' +
             '<span class="flash-box">Caixa ' + box + ' · ' + S.vocabBoxLabel(box) + '</span>' +
           '</div>' +
           '<div class="flash-prompt">' +

@@ -1,9 +1,9 @@
-/* Falaí — Core data: goals, placement test, badges.
+/* AOBA — Core data: goals, placement test, badges.
    Units live in data/u*.js and scenarios in data/scenarios.js */
 (function () {
   'use strict';
 
-  window.FALAI_DATA = {
+  window.AOBA_DATA = {
     goals: [
       { id: 'work', emoji: '💼', label: 'Trabalho & entrevistas', desc: 'Reuniões, e-mails e aquela entrevista dos sonhos.' },
       { id: 'travel', emoji: '✈️', label: 'Viagens', desc: 'Aeroporto, hotel, restaurante e ruas.' },

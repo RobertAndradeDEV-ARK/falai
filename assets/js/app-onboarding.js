@@ -1,8 +1,8 @@
-/* Falaí — Onboarding + diagnóstico */
+/* AOBA — Onboarding + diagnóstico */
 (function () {
   'use strict';
 
-  const F = window.Falai;
+  const F = window.AOBA;
   const S = F.S;
   const D = F.D;
   const icon = F.icon;
@@ -50,9 +50,9 @@
   function renderTop() {
     return (
       '<header class="ob-top">' +
-        '<a class="ob-brand" href="index.html" aria-label="Falaí — página inicial">' +
-          '<span class="brand-mark" aria-hidden="true">f<span>!</span></span>' +
-          '<span class="brand-word">Falaí</span>' +
+        '<a class="ob-brand" href="index.html" aria-label="AOBA — página inicial">' +
+          '<span class="brand-slot">' + (window.AOBAIcons ? window.AOBAIcons.brandMark() : '') + '</span>' +
+          '<span class="brand-word">aoba<span class="brand-dot">.</span></span>' +
         '</a>' +
         (hadExisting
           ? '<a class="ob-top-link" href="app.html">' + icon('arrow-left') + ' Voltar ao app</a>'
